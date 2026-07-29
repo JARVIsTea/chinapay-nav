@@ -90,7 +90,7 @@ export const Route = createFileRoute("/")({
               "@type": "ContactPoint",
               telephone: "+7-996-845-70-51",
               contactType: "sales",
-              email: "fedorov1991kzn@gmail.com",
+              email: "b2b@pay-to-china.ru",
               areaServed: "RU",
               availableLanguage: ["Russian"],
             },
