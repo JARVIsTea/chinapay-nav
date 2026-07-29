@@ -50,9 +50,9 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <a href="mailto:fedorov1991kzn@gmail.com" className="flex items-center gap-2.5 text-white/85 hover:text-(--color-emerald-soft)">
+                <a href="mailto:b2b@pay-to-china.ru" className="flex items-center gap-2.5 text-white/85 hover:text-(--color-emerald-soft)">
                   <Mail className="h-4 w-4 text-(--color-emerald)" />
-                  fedorov1991kzn@gmail.com
+                  b2b@pay-to-china.ru
                 </a>
               </li>
               <li>

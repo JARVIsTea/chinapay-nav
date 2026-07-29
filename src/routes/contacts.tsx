@@ -6,7 +6,7 @@ import { Mail, MessageCircle, Phone, MessagesSquare } from "lucide-react";
 
 const TITLE = "Контакты — Pay to China | связаться с менеджером по оплате в Китай";
 const DESC =
-  "Контакты Pay to China: телефон +7 (996) 845-70-51, Telegram @sup_port_best, e-mail fedorov1991kzn@gmail.com. Ответим в течение рабочего дня.";
+  "Контакты Pay to China: телефон +7 (996) 845-70-51, Telegram @sup_port_best, e-mail b2b@pay-to-china.ru. Ответим в течение рабочего дня.";
 const PATH = "/contacts";
 
 export const Route = createFileRoute("/contacts")({
@@ -30,7 +30,7 @@ export const Route = createFileRoute("/contacts")({
           "@type": "Organization",
           name: "Pay to China",
           url: `${SITE_URL}${PATH}`,
-          email: "fedorov1991kzn@gmail.com",
+          email: "b2b@pay-to-china.ru",
           telephone: "+7-996-845-70-51",
           areaServed: { "@type": "Country", name: "Russia" },
           contactPoint: [
@@ -38,7 +38,7 @@ export const Route = createFileRoute("/contacts")({
               "@type": "ContactPoint",
               telephone: "+7-996-845-70-51",
               contactType: "sales",
-              email: "fedorov1991kzn@gmail.com",
+              email: "b2b@pay-to-china.ru",
               areaServed: "RU",
               availableLanguage: ["Russian"],
             },
@@ -102,10 +102,10 @@ function ContactsPage() {
             value="@sup_port_best"
           />
           <ContactCard
-            href="mailto:fedorov1991kzn@gmail.com"
+            href="mailto:b2b@pay-to-china.ru"
             icon={<Mail className="h-5 w-5" />}
             label="E-mail"
-            value="fedorov1991kzn@gmail.com"
+            value="b2b@pay-to-china.ru"
           />
         </div>
       </section>

@@ -21,7 +21,7 @@ type Errors = Partial<Record<keyof FormState, string>> & { captcha?: string };
 const initial: FormState = { name: "", phone: "", company: "", amount: "", comment: "" };
 
 const TG_USERNAME = "sup_port_best";
-const EMAIL = "fedorov1991kzn@gmail.com";
+const EMAIL = "b2b@pay-to-china.ru";
 const INITIAL_CAPTCHA = { a: 6, b: 5, answer: 11 };
 
 function makeCaptcha() {
