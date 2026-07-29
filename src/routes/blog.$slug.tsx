@@ -1,6 +1,7 @@
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { PageLayout } from "@/components/landing/PageLayout";
-import { BLOG_POSTS, getPost, getRelated } from "@/content/blog";
+import { ArticleExtras } from "@/components/blog/ArticleExtras";
+import { BLOG_POSTS, getPost, getRelated, getRelatedByTags } from "@/content/blog";
 import { breadcrumbJsonLd, SITE_URL } from "@/lib/seo";
 
 export const Route = createFileRoute("/blog/$slug")({
@@ -125,6 +126,12 @@ export const Route = createFileRoute("/blog/$slug")({
 function BlogPostPage() {
   const { post } = Route.useLoaderData();
   const related = getRelated(post.related);
+  const byTag = getRelatedByTags(
+    post.slug,
+    post.tags,
+    related.map((r) => r.slug),
+    6,
+  );
   const dateLabel = new Date(post.updated ?? post.date).toLocaleDateString("ru-RU", {
     day: "numeric",
     month: "long",
@@ -172,6 +179,8 @@ function BlogPostPage() {
         </figure>
 
         <div className="mt-2">{post.content}</div>
+
+        <ArticleExtras currentSlug={post.slug} byTag={byTag} />
 
         {related.length > 0 && (
           <aside className="mt-16 border-t border-border pt-10">
