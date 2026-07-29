@@ -2114,3 +2114,25 @@ export function getPost(slug: string): BlogPost | undefined {
 export function getRelated(slugs: string[]): BlogPost[] {
   return slugs.map((s) => getPost(s)).filter((p): p is BlogPost => Boolean(p));
 }
+
+// Возвращает статьи, релевантные по тегам, исключая текущую и уже показанные.
+export function getRelatedByTags(
+  currentSlug: string,
+  tags: string[],
+  excludeSlugs: string[] = [],
+  limit = 6,
+): BlogPost[] {
+  const exclude = new Set([currentSlug, ...excludeSlugs]);
+  const tagSet = new Set(tags);
+  const scored = BLOG_POSTS
+    .filter((p) => !exclude.has(p.slug))
+    .map((p) => {
+      const overlap = p.tags.reduce((acc, t) => acc + (tagSet.has(t) ? 1 : 0), 0);
+      return { p, overlap };
+    })
+    .filter((x) => x.overlap > 0)
+    .sort((a, b) => b.overlap - a.overlap || b.p.date.localeCompare(a.p.date))
+    .slice(0, limit)
+    .map((x) => x.p);
+  return scored;
+}
