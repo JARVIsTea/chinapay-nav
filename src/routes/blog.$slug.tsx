@@ -1,15 +1,28 @@
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { PageLayout } from "@/components/landing/PageLayout";
-import { ArticleExtras } from "@/components/blog/ArticleExtras";
-import { BLOG_POSTS, getPost, getRelated, getRelatedByTags } from "@/content/blog";
+import { getPost } from "@/content/blog";
 import { breadcrumbJsonLd, SITE_URL } from "@/lib/seo";
 
 export const Route = createFileRoute("/blog/$slug")({
-  loader: ({ params }) => {
+  loader: async ({ params }) => {
     const post = getPost(params.slug);
     if (!post) throw notFound();
-    return { post };
+    // Тело статьи грузится отдельным чанком только для нужного модуля.
+    if (post.mod === "generated") {
+      const m = await import("@/content/blog-generated");
+      return { post, data: m.getPostData(post.slug) };
+    }
+    if (post.mod === "vtb") {
+      const m = await import("@/content/blog-vtb");
+      return { post, data: m.getPostData(post.slug) };
+    }
+    if (post.mod === "banks") {
+      const m = await import("@/content/blog-banks");
+      return { post, data: m.getPostData(post.slug) };
+    }
+    return { post, data: undefined };
   },
+
   head: ({ params, loaderData }) => {
     const post = loaderData?.post ?? getPost(params.slug);
     if (!post) {
