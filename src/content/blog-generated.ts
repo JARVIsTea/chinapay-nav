@@ -1,5 +1,6 @@
 // AUTO-GENERATED — do not edit by hand.
 
+import type { BlogPost } from './blog-types';
 import type { PostData } from './blog-render';
 import alibaba1688Cover from '@/assets/blog/1688-alibaba.jpg';
 import yuanPaymentCover from '@/assets/blog/yuan-payment.jpg';

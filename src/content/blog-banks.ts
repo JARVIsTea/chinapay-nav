@@ -1,5 +1,6 @@
 // Серия «Мы vs банки»: глубокие сравнительные материалы.
 
+import type { BlogPost } from './blog-types';
 import type { PostData } from './blog-render';
 import vtbShanghaiCover from '@/assets/blog/vtb-shanghai.jpg';
 import bankOfChinaCover from '@/assets/blog/bank-of-china.jpg';

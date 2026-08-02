@@ -1,5 +1,6 @@
 // AUTO-GENERATED — do not edit by hand. Source: /tmp/posts_vtb/*.json
 
+import type { BlogPost } from './blog-types';
 import type { PostData } from './blog-render';
 import vtbShanghaiCover from '@/assets/blog/vtb-shanghai.jpg';
 import swiftChinaCover from '@/assets/blog/swift-china.jpg';
