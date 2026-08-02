@@ -25,22 +25,7 @@ import taobao1688Cover from "@/assets/blog/taobao-1688.jpg";
 import wechatPayCover from "@/assets/blog/wechat-pay-china.jpg";
 import kontraktChinaCover from "@/assets/blog/kontrakt-china.jpg";
 
-export type BlogPost = {
-  slug: string;
-  title: string;
-  h1: string;
-  description: string;
-  keywords: string;
-  date: string;
-  updated?: string;
-  readingMinutes: number;
-  cover: string;
-  coverAlt: string;
-  excerpt: string;
-  tags: string[];
-  related: string[];
-  content: ReactNode;
-};
+import type { BlogPost } from "./blog-types";
 
 // Утилиты для быстрого набора контента — единый стиль типографики.
 const H2 = (p: { id?: string; children: ReactNode }) => (
@@ -104,7 +89,7 @@ const PageLink = ({ to, children }: { to: "/services" | "/contacts" | "/faq" | "
   </Link>
 );
 
-export const BLOG_POSTS: BlogPost[] = [
+export const CORE_POSTS: BlogPost[] = [
   {
     slug: "kak-oplatit-invoys-v-kitay-iz-rossii",
     title: "Как оплатить инвойс в Китай из России в 2026 году — инструкция",
@@ -2103,37 +2088,6 @@ export const BLOG_POSTS: BlogPost[] = [
   },
 ];
 
-import { GENERATED_POSTS } from "./blog-generated";
-import { VTB_POSTS } from "./blog-vtb";
-import { BANK_POSTS } from "./blog-banks";
-BLOG_POSTS.push(...GENERATED_POSTS, ...VTB_POSTS, ...BANK_POSTS);
-
-export function getPost(slug: string): BlogPost | undefined {
-  return BLOG_POSTS.find((p) => p.slug === slug);
-}
-
-export function getRelated(slugs: string[]): BlogPost[] {
-  return slugs.map((s) => getPost(s)).filter((p): p is BlogPost => Boolean(p));
-}
-
-// Возвращает статьи, релевантные по тегам, исключая текущую и уже показанные.
-export function getRelatedByTags(
-  currentSlug: string,
-  tags: string[],
-  excludeSlugs: string[] = [],
-  limit = 6,
-): BlogPost[] {
-  const exclude = new Set([currentSlug, ...excludeSlugs]);
-  const tagSet = new Set(tags);
-  const scored = BLOG_POSTS
-    .filter((p) => !exclude.has(p.slug))
-    .map((p) => {
-      const overlap = p.tags.reduce((acc, t) => acc + (tagSet.has(t) ? 1 : 0), 0);
-      return { p, overlap };
-    })
-    .filter((x) => x.overlap > 0)
-    .sort((a, b) => b.overlap - a.overlap || b.p.date.localeCompare(a.p.date))
-    .slice(0, limit)
-    .map((x) => x.p);
-  return scored;
+export function getCoreContent(slug: string): ReactNode | undefined {
+  return CORE_POSTS.find((p) => p.slug === slug)?.content;
 }
