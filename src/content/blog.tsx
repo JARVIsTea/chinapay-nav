@@ -2105,7 +2105,8 @@ export const BLOG_POSTS: BlogPost[] = [
 
 import { GENERATED_POSTS } from "./blog-generated";
 import { VTB_POSTS } from "./blog-vtb";
-BLOG_POSTS.push(...GENERATED_POSTS, ...VTB_POSTS);
+import { BANK_POSTS } from "./blog-banks";
+BLOG_POSTS.push(...GENERATED_POSTS, ...VTB_POSTS, ...BANK_POSTS);
 
 export function getPost(slug: string): BlogPost | undefined {
   return BLOG_POSTS.find((p) => p.slug === slug);
