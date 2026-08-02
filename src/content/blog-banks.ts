@@ -1,6 +1,6 @@
 // Серия «Мы vs банки»: глубокие сравнительные материалы.
-import type { BlogPost } from './blog-types';
-import { renderSections, type PostData } from './blog-render';
+
+import type { PostData } from './blog-render';
 import vtbShanghaiCover from '@/assets/blog/vtb-shanghai.jpg';
 import bankOfChinaCover from '@/assets/blog/bank-of-china.jpg';
 import swiftChinaCover from '@/assets/blog/swift-china.jpg';
@@ -1177,7 +1177,6 @@ const DATA: Entry[] = [
   },
 ];
 
-export const BANK_POSTS: BlogPost[] = DATA.map(({ _data, ...rest }) => ({
-  ...rest,
-  content: renderSections(_data, rest.slug),
-}));
+export function getPostData(slug: string): PostData | undefined {
+  return DATA.find((d) => d.slug === slug)?._data;
+}

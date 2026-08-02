@@ -1,6 +1,6 @@
 // AUTO-GENERATED — do not edit by hand.
-import type { BlogPost } from './blog-types';
-import { renderSections, type PostData } from './blog-render';
+
+import type { PostData } from './blog-render';
 import alibaba1688Cover from '@/assets/blog/1688-alibaba.jpg';
 import yuanPaymentCover from '@/assets/blog/yuan-payment.jpg';
 import bankOfChinaCover from '@/assets/blog/bank-of-china.jpg';
@@ -320,7 +320,6 @@ const DATA: (Omit<BlogPost, 'content' | 'cover'> & { cover: string; _data: PostD
   },
 ];
 
-export const GENERATED_POSTS: BlogPost[] = DATA.map(({ _data, ...rest }) => ({
-  ...rest,
-  content: renderSections(_data, rest.slug),
-}));
+export function getPostData(slug: string): PostData | undefined {
+  return DATA.find((d) => d.slug === slug)?._data;
+}

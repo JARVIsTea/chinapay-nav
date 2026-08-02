@@ -16,3 +16,8 @@ export type BlogPost = {
   related: string[];
   content: ReactNode;
 };
+
+export type ContentModule = "core" | "generated" | "vtb" | "banks";
+
+// Метаданные без тела статьи — используются в критическом бандле (индекс, sitemap, head).
+export type BlogPostMeta = Omit<BlogPost, "content"> & { mod: ContentModule };

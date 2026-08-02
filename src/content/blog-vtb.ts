@@ -1,6 +1,6 @@
 // AUTO-GENERATED — do not edit by hand. Source: /tmp/posts_vtb/*.json
-import type { BlogPost } from './blog-types';
-import { renderSections, type PostData } from './blog-render';
+
+import type { PostData } from './blog-render';
 import vtbShanghaiCover from '@/assets/blog/vtb-shanghai.jpg';
 import swiftChinaCover from '@/assets/blog/swift-china.jpg';
 import bankOfChinaCover from '@/assets/blog/bank-of-china.jpg';
@@ -619,7 +619,6 @@ const DATA: (Omit<BlogPost, 'content' | 'cover'> & { cover: string; _data: PostD
   },
 ];
 
-export const VTB_POSTS: BlogPost[] = DATA.map(({ _data, ...rest }) => ({
-  ...rest,
-  content: renderSections(_data, rest.slug),
-}));
+export function getPostData(slug: string): PostData | undefined {
+  return DATA.find((d) => d.slug === slug)?._data;
+}
