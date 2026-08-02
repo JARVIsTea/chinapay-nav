@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { CheckCircle2, FileText, Phone, HelpCircle, Briefcase, Workflow } from "lucide-react";
-import type { BlogPost } from "@/content/blog";
+import type { BlogPostMeta } from "@/content/blog";
 
 const CHECKLIST = [
   "Внешнеторговый контракт с китайским поставщиком (RU + EN)",
@@ -31,7 +31,7 @@ export function ArticleExtras({
   byTag,
 }: {
   currentSlug: string;
-  byTag: BlogPost[];
+  byTag: BlogPostMeta[];
 }) {
   return (
     <>
