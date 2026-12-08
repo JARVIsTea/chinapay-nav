@@ -123,7 +123,7 @@ export const Route = createFileRoute("/blog/$slug")({
         <h1 className="font-display text-2xl font-bold text-foreground">
           Не удалось загрузить статью
         </h1>
-        <p className="mt-3 text-muted-foreground">{error.message}</p>
+        <p className="mt-3 text-muted-foreground">{error instanceof Error ? error.message : String(error)}</p>
         <button
           onClick={reset}
           className="mt-6 rounded-full bg-(--color-emerald) px-5 py-2 text-sm font-semibold text-white"
